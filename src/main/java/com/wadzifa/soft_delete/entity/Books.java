@@ -1,5 +1,8 @@
 package com.wadzifa.soft_delete.entity;
 
+import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.FilterDef;
+import org.hibernate.annotations.ParamDef;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 
@@ -12,7 +15,10 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "tbl_books")
 @SQLDelete(sql = "UPDATE tbl_books SET deleted = TRUE WHERE id=?")
-@SQLRestriction("deleted = FALSE")
+// @SQLRestriction("deleted = FALSE")
+//implement show/hiden deleted data
+@FilterDef(name = "deletedBookFilter", parameters = @ParamDef(name = "isDeleted", type = Boolean.class))
+@Filter(name = "deletedBookFilter", condition = "deleted = :isDeleted")
 public class Books {
 
     @Id
